@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results &amp; Answer Review — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'secondary': '#3B82F6',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#001A42',
+        'deep-navy': '#101B36',
+        'on-deep-navy': '#FFFFFF',
+        'surface': '#F7F9FC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111827',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-variant': '#64748B',
+        'border': '#E5EAF2',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-deep-navy/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border bg-surface-card transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PracticeAI</span>
+        </a>
+        <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="inline-flex h-8 w-8 items-center justify-center rounded text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 space-y-1 p-4">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="../generate-questions/GenerateQuestions.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Questions</span>
+        </a>
+        <a href="../my-practice/MyPractice.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2.5 text-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">My Practice</span>
+        </a>
+        <a href="../history/History.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-border p-4">
+        <a href="../settings/Settings.html" class="flex items-center gap-3 rounded p-2 hover:bg-surface-subtle transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZqyYAkR5uWDmLO40v3Scp2tFmC4HqxjRMabNGBpX8kcTE_tQfFdN1VUs5KBi5KPnfNSqrPUPrkM_-dJqhZkzmpDfx8PiwiQFpcr25HODsKNCcuJnxNe6bgMp2IDsLdjj6VvV-Einkbld9GVe_r_Gpa8fjo9tsH6kKxmzV7VydYAxzcslZOGzKR9oF1G2tOszlNkEsFSc9RT6-MPns54oUtVhXB3D3K8JLQ586nRS9U-yl1mPIL7ch" alt="Maya Lin" class="h-9 w-9 rounded-full object-cover border border-border">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">Maya Lin</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">B.S. Computer Science</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-surface-card/90 backdrop-blur-md px-4 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <span data-design-text-token="label-sm">PracticeAI</span>
+              <span aria-hidden="true">/</span>
+              <span data-design-text-token="label-sm">My Practice</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface" data-design-text-token="label-sm">Results &amp; Answer Review</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-surface sm:hidden" data-design-text-token="headline-sm">Results</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden md:flex items-center w-64">
+            <span aria-hidden="true" class="pointer-events-none absolute left-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input type="search" placeholder="Search subjects, topics..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+          </label>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZqyYAkR5uWDmLO40v3Scp2tFmC4HqxjRMabNGBpX8kcTE_tQfFdN1VUs5KBi5KPnfNSqrPUPrkM_-dJqhZkzmpDfx8PiwiQFpcr25HODsKNCcuJnxNe6bgMp2IDsLdjj6VvV-Einkbld9GVe_r_Gpa8fjo9tsH6kKxmzV7VydYAxzcslZOGzKR9oF1G2tOszlNkEsFSc9RT6-MPns54oUtVhXB3D3K8JLQ586nRS9U-yl1mPIL7ch" alt="Maya Lin profile" class="h-9 w-9 rounded-full object-cover border border-border">
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-8">
+          <!-- Results Summary Card -->
+          <section class="rounded-lg border border-border bg-surface-card p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                <!-- SVG Progress Ring -->
+                <div class="relative h-28 w-28 shrink-0 flex items-center justify-center">
+                  <svg class="h-28 w-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="42" stroke="#E5EAF2" stroke-width="8" fill="none"></circle>
+                    <circle cx="50" cy="50" r="42" stroke="#2563EB" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="52.78"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">80%</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Score</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Data Structures &amp; Algorithms</h2>
+                    <span class="rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Medium</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Binary Search Trees &amp; AVL Rotations · Completed Dec 7, 2026</p>
+
+                  <!-- Key Stats -->
+                  <div class="flex flex-wrap items-center gap-6 pt-2">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Final Score</span>
+                      <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">8 / 10</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Correct</span>
+                      <span class="font-title text-title-md text-on-success-container tabular-nums" data-design-text-token="title-md">8</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Incorrect</span>
+                      <span class="font-title text-title-md text-error tabular-nums" data-design-text-token="title-md">2</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Total Questions</span>
+                      <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">10</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="../dashboard/Dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded border border-border bg-surface-card px-4 py-2.5 text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Return to Dashboard</span>
+                </a>
+                <a href="../generate-questions/GenerateQuestions.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Regenerate Questions</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Detailed Answer Review -->
+          <section class="space-y-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Detailed Answer Review</h3>
+              <div class="inline-flex rounded border border-border bg-surface-card p-1">
+                <button type="button" class="rounded bg-primary-container px-3 py-1 font-label text-label-md text-on-primary-container">All (10)</button>
+                <button type="button" class="rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Incorrect (2)</button>
+                <button type="button" class="rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Correct (8)</button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Correct Item -->
+              <article class="rounded-md border border-border bg-surface-card p-6 shadow-sm space-y-4">
+                <header class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">QUESTION 03</span>
+                    <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Which sequence of rotations restores the AVL balance property after a Left-Right (LR) imbalance at node Z?</h4>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 rounded-full bg-success-container px-2.5 py-1 font-label text-label-sm text-on-success-container shrink-0">
+                    <span class="material-symbols-outlined text-[15px]">check</span>
+                    <span data-design-text-token="label-sm">Correct</span>
+                  </span>
+                </header>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 font-body text-body-sm">
+                  <div class="rounded border border-border bg-surface p-3">
+                    <span class="font-label text-label-sm text-on-surface-variant block mb-1">Your Answer</span>
+                    <span class="text-on-success-container font-medium">B. Left rotation on Z&#39;s left child, then right rotation on Z</span>
+                  </div>
+                  <div class="rounded border border-border bg-surface p-3">
+                    <span class="font-label text-label-sm text-on-surface-variant block mb-1">Correct Answer</span>
+                    <span class="text-on-surface font-medium">B. Left rotation on Z&#39;s left child, then right rotation on Z</span>
+                  </div>
+                </div>
+
+                <div class="rounded border border-border bg-primary-container/25 p-4 space-y-1">
+                  <div class="flex items-center gap-1.5 font-label text-label-md text-on-primary-container">
+                    <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                    <span>AI Explanation</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+                    An LR imbalance occurs when a node is inserted into the right subtree of Z&#39;s left child. First rotating the left child to the left converts the structure into a standard Left-Left case, which is then resolved by a single right rotation on Z.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Incorrect Item -->
+              <article class="rounded-md border border-border bg-surface-card p-6 shadow-sm space-y-4">
+                <header class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">QUESTION 06</span>
+                    <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What is the maximum height of an AVL tree containing 7 nodes?</h4>
+                  </div>
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1 rounded-full bg-error-container px-2.5 py-1 font-label text-label-sm text-on-error-container shrink-0">
+                    <span class="material-symbols-outlined text-[15px]">close</span>
+                    <span data-design-text-token="label-sm">Incorrect</span>
+                  </span>
+                </header>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 font-body text-body-sm">
+                  <div class="rounded border border-error/30 bg-error-container/30 p-3">
+                    <span class="font-label text-label-sm text-on-error-container block mb-1">Your Answer</span>
+                    <span class="text-on-error-container font-medium">4</span>
+                  </div>
+                  <div class="rounded border border-border bg-success-container/40 p-3">
+                    <span class="font-label text-label-sm text-on-success-container block mb-1">Correct Answer</span>
+                    <span class="text-on-success-container font-medium">3 (counting edges from root to deepest leaf)</span>
+                  </div>
+                </div>
+
+                <div class="rounded border border-border bg-primary-container/25 p-4 space-y-1">
+                  <div class="flex items-center gap-1.5 font-label text-label-md text-on-primary-container">
+                    <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                    <span>AI Explanation</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+                    The minimum number of nodes in an AVL tree of height h satisfies N(h) = N(h-1) + N(h-2) + 1. With N(0) = 1, N(1) = 2, N(2) = 4, and N(3) = 7, a 7-node AVL tree can reach at most height 3.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

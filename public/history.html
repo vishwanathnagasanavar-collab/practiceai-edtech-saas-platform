@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-deep-navy/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border bg-surface-card transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:min-h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <a href="/dashboard.html" class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PracticeAI</span>
+        </a>
+        <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="inline-flex h-8 w-8 items-center justify-center rounded text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 space-y-1 p-4">
+        <a href="/dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="/generate-questions.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Questions</span>
+        </a>
+        <a href="/my-practice.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">My Practice</span>
+        </a>
+        <a href="/history.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2.5 text-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">History</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-border p-4">
+        <a href="/settings.html" class="flex items-center gap-3 rounded p-2 hover:bg-surface-subtle transition-colors duration-state-change">
+          <img data-user-avatar src="" alt="Student" class="h-9 w-9 rounded-full object-cover border border-border">
+          <div class="min-w-0 flex-1">
+            <p data-user-name class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">—</p>
+            <p data-user-major class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">—</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-surface-card/90 backdrop-blur-md px-4 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <span data-design-text-token="label-sm">PracticeAI</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface" data-design-text-token="label-sm">History</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-surface sm:hidden" data-design-text-token="headline-sm">History</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden md:flex items-center w-64">
+            <span aria-hidden="true" class="pointer-events-none absolute left-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input id="global-search-input" type="search" placeholder="Search subjects, topics..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+          </label>
+          <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-notif-dot class="hidden absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <button id="header-profile-btn" type="button" aria-label="Account menu" class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img data-user-avatar src="" alt="Student profile" class="h-9 w-9 rounded-full object-cover border border-border">
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Practice History</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Chronological log of completed examination sessions and accuracy results.</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input id="history-search" type="search" placeholder="Search history..." class="rounded border border-border bg-surface-card px-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select id="history-difficulty" class="rounded border border-border bg-surface-card px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <option value="">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- History Timeline List -->
+          <div id="history-container" class="space-y-6">
+            <div class="rounded-lg border border-border bg-surface-card p-6 text-center font-body text-body-sm text-on-surface-variant">Loading history...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    (async function () {
+      const api = window.PracticeAI;
+      await api.initShell();
+
+      const searchInput = document.getElementById('history-search');
+      const diffSelect = document.getElementById('history-difficulty');
+
+      async function loadHistory() {
+        const qs = new URLSearchParams({ status: 'completed' });
+        if (searchInput.value.trim()) qs.set('search', searchInput.value.trim());
+        if (diffSelect.value) qs.set('difficulty', diffSelect.value);
+
+        const { practiceSets } = await api.apiFetch(`/api/practice-sets?${qs.toString()}`);
+        const container = document.getElementById('history-container');
+
+        if (!practiceSets.length) {
+          container.innerHTML = `
+            <div class="rounded-lg border border-border bg-surface-card p-8 text-center space-y-2 shadow-sm">
+              <p class="font-body text-body-md text-on-surface-variant">No completed practice sessions found.</p>
+              <a href="/generate-questions.html" class="inline-flex items-center font-label text-label-md text-primary hover:text-primary-hover">Start a new practice session</a>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        for (const s of practiceSets) {
+          const monthKey = api.formatMonthYear(s.completedAt || s.updatedAt);
+          if (!groups.has(monthKey)) groups.set(monthKey, []);
+          groups.get(monthKey).push(s);
+        }
+
+        container.innerHTML = Array.from(groups.entries())
+          .map(([monthLabel, items]) => {
+            const rowsHtml = items
+              .map((s) => {
+                const dateStr = api.formatDateShort(s.completedAt || s.updatedAt);
+                const durStr = api.formatDuration(s.elapsedSeconds);
+                const scoreClass =
+                  s.scorePercent >= 80
+                    ? 'bg-success-container text-on-success-container'
+                    : s.scorePercent >= 60
+                      ? 'bg-warning-container text-on-warning-container'
+                      : 'bg-error-container text-on-error-container';
+                return `
+                  <div class="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between hover:bg-surface/60 transition-colors duration-state-change">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">${api.escapeHtml(dateStr)}</span>
+                        <span class="text-on-surface-variant">·</span>
+                        <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">${api.escapeHtml(s.subject)}</span>
+                      </div>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${api.escapeHtml(s.topic)} · ${s.questionCount} Questions · ${durStr}</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <span class="rounded-full ${scoreClass} px-2.5 py-0.5 font-label text-label-sm tabular-nums">${s.correctCount} / ${s.questionCount} (${s.scorePercent}%)</span>
+                      <a href="/results.html?id=${encodeURIComponent(s.id)}" class="font-label text-label-md text-primary hover:text-primary-hover">View Report</a>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="rounded-lg border border-border bg-surface-card shadow-sm overflow-hidden">
+                <div class="border-b border-border bg-surface px-6 py-3">
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">${api.escapeHtml(monthLabel)}</span>
+                </div>
+                <div class="divide-y divide-border">${rowsHtml}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      let timer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(loadHistory, 180);
+      });
+      diffSelect.addEventListener('change', loadHistory);
+
+      await loadHistory();
+    })();
+  </script>
+</body>
+</html>

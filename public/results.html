@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results &amp; Answer Review — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-deep-navy/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border bg-surface-card transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:min-h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <a href="/dashboard.html" class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PracticeAI</span>
+        </a>
+        <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="inline-flex h-8 w-8 items-center justify-center rounded text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 space-y-1 p-4">
+        <a href="/dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="/generate-questions.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Questions</span>
+        </a>
+        <a href="/my-practice.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2.5 text-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">My Practice</span>
+        </a>
+        <a href="/history.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-border p-4">
+        <a href="/settings.html" class="flex items-center gap-3 rounded p-2 hover:bg-surface-subtle transition-colors duration-state-change">
+          <img data-user-avatar src="" alt="Student" class="h-9 w-9 rounded-full object-cover border border-border">
+          <div class="min-w-0 flex-1">
+            <p data-user-name class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">—</p>
+            <p data-user-major class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">—</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-surface-card/90 backdrop-blur-md px-4 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <span data-design-text-token="label-sm">PracticeAI</span>
+              <span aria-hidden="true">/</span>
+              <a href="/my-practice.html" class="hover:text-on-surface" data-design-text-token="label-sm">My Practice</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface" data-design-text-token="label-sm">Results &amp; Answer Review</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-surface sm:hidden" data-design-text-token="headline-sm">Results</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden md:flex items-center w-64">
+            <span aria-hidden="true" class="pointer-events-none absolute left-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input id="global-search-input" type="search" placeholder="Search subjects, topics..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+          </label>
+          <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-notif-dot class="hidden absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <button id="header-profile-btn" type="button" aria-label="Account menu" class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img data-user-avatar src="" alt="Student profile" class="h-9 w-9 rounded-full object-cover border border-border">
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-8">
+          <!-- Results Summary Card -->
+          <section class="rounded-lg border border-border bg-surface-card p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                <!-- SVG Progress Ring -->
+                <div class="relative h-28 w-28 shrink-0 flex items-center justify-center">
+                  <svg class="h-28 w-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="42" stroke="#E5EAF2" stroke-width="8" fill="none"></circle>
+                    <circle id="score-ring-arc" cx="50" cy="50" r="42" stroke="#2563EB" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 450ms cubic-bezier(0.2, 0, 0, 1);"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="summary-percent" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">—</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Score</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 id="summary-subject" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Loading...</h2>
+                    <span id="summary-difficulty-wrap"></span>
+                  </div>
+                  <p id="summary-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">—</p>
+
+                  <!-- Key Stats -->
+                  <div class="flex flex-wrap items-center gap-6 pt-2">
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Final Score</span>
+                      <span id="stat-final" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">—</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Correct</span>
+                      <span id="stat-correct" class="font-title text-title-md text-on-success-container tabular-nums" data-design-text-token="title-md">—</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Incorrect</span>
+                      <span id="stat-incorrect" class="font-title text-title-md text-error tabular-nums" data-design-text-token="title-md">—</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Total Questions</span>
+                      <span id="stat-total" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">—</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="/dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded border border-border bg-surface-card px-4 py-2.5 text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Return to Dashboard</span>
+                </a>
+                <button type="button" id="regenerate-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                  <span id="regenerate-label" class="font-label text-label-lg" data-design-text-token="label-lg">Regenerate Questions</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Detailed Answer Review -->
+          <section class="space-y-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Detailed Answer Review</h3>
+              <div class="inline-flex rounded border border-border bg-surface-card p-1">
+                <button type="button" data-filter="all" class="review-tab rounded bg-primary-container px-3 py-1 font-label text-label-md text-on-primary-container">All (0)</button>
+                <button type="button" data-filter="incorrect" class="review-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Incorrect (0)</button>
+                <button type="button" data-filter="correct" class="review-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Correct (0)</button>
+              </div>
+            </div>
+
+            <div id="review-list" class="space-y-4">
+              <div class="rounded-md border border-border bg-surface-card p-6 text-center font-body text-body-sm text-on-surface-variant">Loading answer review...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    (async function () {
+      const api = window.PracticeAI;
+      const user = await api.initShell();
+      const autoExplanations = user.preferences ? user.preferences.autoExplanations : true;
+
+      const params = new URLSearchParams(window.location.search);
+      let setId = params.get('id');
+
+      if (!setId) {
+        const { practiceSets } = await api.apiFetch('/api/practice-sets?status=completed');
+        if (!practiceSets.length) {
+          window.location.href = '/my-practice.html';
+          return;
+        }
+        setId = practiceSets[0].id;
+      }
+
+      const data = await api.apiFetch(`/api/practice-sets/${encodeURIComponent(setId)}`);
+      const { practiceSet, questions } = data;
+
+      if (practiceSet.status !== 'completed') {
+        window.location.href = `/practice.html?id=${encodeURIComponent(practiceSet.id)}`;
+        return;
+      }
+
+      const total = questions.length;
+      const correctCount = questions.filter((q) => q.isCorrect).length;
+      const incorrectCount = total - correctCount;
+      const scorePercent = practiceSet.scorePercent ?? (total ? Math.round((correctCount / total) * 100) : 0);
+
+      // Progress ring circumference = 2 * pi * 42 = 263.89
+      const circumference = 263.89;
+      const offset = circumference * (1 - scorePercent / 100);
+      requestAnimationFrame(() => {
+        document.getElementById('score-ring-arc').setAttribute('stroke-dashoffset', offset.toFixed(2));
+      });
+
+      document.getElementById('summary-percent').textContent = `${scorePercent}%`;
+      document.getElementById('summary-subject').textContent = practiceSet.subject;
+      document.getElementById('summary-difficulty-wrap').innerHTML = api.difficultyBadge(practiceSet.difficulty);
+      document.getElementById('summary-subtitle').textContent =
+        `${practiceSet.topic} · Completed ${api.formatDateShort(practiceSet.completedAt || practiceSet.updatedAt)}`;
+
+      document.getElementById('stat-final').textContent = `${correctCount} / ${total}`;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-incorrect').textContent = incorrectCount;
+      document.getElementById('stat-total').textContent = total;
+
+      const allTab = document.querySelector('[data-filter="all"]');
+      const incTab = document.querySelector('[data-filter="incorrect"]');
+      const corTab = document.querySelector('[data-filter="correct"]');
+      allTab.textContent = `All (${total})`;
+      incTab.textContent = `Incorrect (${incorrectCount})`;
+      corTab.textContent = `Correct (${correctCount})`;
+
+      let activeFilter = 'all';
+
+      function renderQuestions() {
+        const filtered = questions.filter((q) => {
+          if (activeFilter === 'correct') return q.isCorrect;
+          if (activeFilter === 'incorrect') return !q.isCorrect;
+          return true;
+        });
+
+        const container = document.getElementById('review-list');
+        if (!filtered.length) {
+          container.innerHTML =
+            '<div class="rounded-md border border-border bg-surface-card p-6 text-center font-body text-body-md text-on-surface-variant">No questions match this filter.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((q) => {
+            const qNum = String(q.questionIndex + 1).padStart(2, '0');
+            const badge = q.isCorrect
+              ? `<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 rounded-full bg-success-container px-2.5 py-1 font-label text-label-sm text-on-success-container shrink-0">
+                   <span class="material-symbols-outlined text-[15px]">check</span>
+                   <span data-design-text-token="label-sm">Correct</span>
+                 </span>`
+              : `<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1 rounded-full bg-error-container px-2.5 py-1 font-label text-label-sm text-on-error-container shrink-0">
+                   <span class="material-symbols-outlined text-[15px]">close</span>
+                   <span data-design-text-token="label-sm">Incorrect</span>
+                 </span>`;
+
+            const userAnswerDisplay = q.userAnswer && String(q.userAnswer).trim()
+              ? api.escapeHtml(q.userAnswer)
+              : '<span class="italic opacity-75">No answer provided</span>';
+
+            const userBox = q.isCorrect
+              ? `<div class="rounded border border-border bg-surface p-3">
+                   <span class="font-label text-label-sm text-on-surface-variant block mb-1">Your Answer</span>
+                   <span class="text-on-success-container font-medium">${userAnswerDisplay}</span>
+                 </div>`
+              : `<div class="rounded border border-error/30 bg-error-container/30 p-3">
+                   <span class="font-label text-label-sm text-on-error-container block mb-1">Your Answer</span>
+                   <span class="text-on-error-container font-medium">${userAnswerDisplay}</span>
+                 </div>`;
+
+            const correctBox = q.isCorrect
+              ? `<div class="rounded border border-border bg-surface p-3">
+                   <span class="font-label text-label-sm text-on-surface-variant block mb-1">Correct Answer</span>
+                   <span class="text-on-surface font-medium">${api.escapeHtml(q.correctAnswer)}</span>
+                 </div>`
+              : `<div class="rounded border border-border bg-success-container/40 p-3">
+                   <span class="font-label text-label-sm text-on-success-container block mb-1">Correct Answer</span>
+                   <span class="text-on-success-container font-medium">${api.escapeHtml(q.correctAnswer)}</span>
+                 </div>`;
+
+            const explanationBlock = autoExplanations
+              ? `<div class="rounded border border-border bg-primary-container/25 p-4 space-y-1">
+                   <div class="flex items-center gap-1.5 font-label text-label-md text-on-primary-container">
+                     <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                     <span>AI Explanation</span>
+                   </div>
+                   <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">${api.escapeHtml(q.aiExplanation)}</p>
+                 </div>`
+              : `<details class="rounded border border-border bg-primary-container/25 p-4">
+                   <summary class="cursor-pointer flex items-center gap-1.5 font-label text-label-md text-on-primary-container">
+                     <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                     <span>Show AI Explanation</span>
+                   </summary>
+                   <p class="mt-2 font-body text-body-sm text-on-surface text-pretty">${api.escapeHtml(q.aiExplanation)}</p>
+                 </details>`;
+
+            return `
+              <article class="rounded-md border border-border bg-surface-card p-6 shadow-sm space-y-4">
+                <header class="flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">QUESTION ${qNum}</span>
+                    <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${api.formatPromptHtml(q.prompt)}</h4>
+                  </div>
+                  ${badge}
+                </header>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 font-body text-body-sm">
+                  ${userBox}
+                  ${correctBox}
+                </div>
+                ${explanationBlock}
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.review-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeFilter = tab.dataset.filter;
+          document.querySelectorAll('.review-tab').forEach((t) => {
+            t.className = 'review-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface';
+          });
+          tab.className = 'review-tab rounded bg-primary-container px-3 py-1 font-label text-label-md text-on-primary-container';
+          renderQuestions();
+        });
+      });
+
+      document.getElementById('regenerate-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('regenerate-btn');
+        const label = document.getElementById('regenerate-label');
+        btn.disabled = true;
+        label.textContent = 'Regenerating...';
+        try {
+          const { practiceSet: newSet } = await api.apiFetch(
+            `/api/practice-sets/${encodeURIComponent(practiceSet.id)}/regenerate`,
+            { method: 'POST', body: JSON.stringify({}) }
+          );
+          window.location.href = `/practice.html?id=${encodeURIComponent(newSet.id)}`;
+        } catch (err) {
+          api.showToast(err.message, 'error');
+          btn.disabled = false;
+          label.textContent = 'Regenerate Questions';
+        }
+      });
+
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>

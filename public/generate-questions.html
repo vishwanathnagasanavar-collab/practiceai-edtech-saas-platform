@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Questions — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-deep-navy/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border bg-surface-card transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:min-h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <a href="/dashboard.html" class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PracticeAI</span>
+        </a>
+        <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="inline-flex h-8 w-8 items-center justify-center rounded text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 space-y-1 p-4">
+        <a href="/dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="/generate-questions.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2.5 text-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">Generate Questions</span>
+        </a>
+        <a href="/my-practice.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">My Practice</span>
+        </a>
+        <a href="/history.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-border p-4">
+        <a href="/settings.html" class="flex items-center gap-3 rounded p-2 hover:bg-surface-subtle transition-colors duration-state-change">
+          <img data-user-avatar src="" alt="Student" class="h-9 w-9 rounded-full object-cover border border-border">
+          <div class="min-w-0 flex-1">
+            <p data-user-name class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">—</p>
+            <p data-user-major class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">—</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-surface-card/90 backdrop-blur-md px-4 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <span data-design-text-token="label-sm">PracticeAI</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface" data-design-text-token="label-sm">Generate Questions</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-surface sm:hidden" data-design-text-token="headline-sm">Generate Questions</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden md:flex items-center w-64">
+            <span aria-hidden="true" class="pointer-events-none absolute left-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input id="global-search-input" type="search" placeholder="Search subjects, topics..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+          </label>
+          <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-notif-dot class="hidden absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <button id="header-profile-btn" type="button" aria-label="Account menu" class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img data-user-avatar src="" alt="Student profile" class="h-9 w-9 rounded-full object-cover border border-border">
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Generate Questions</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Configure your subject, topic, and exam parameters to synthesize tailored practice questions.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            <!-- Left 8 Columns: Configuration Form -->
+            <form id="generate-form" class="lg:col-span-8 rounded-lg border border-border bg-surface-card p-6 shadow-sm space-y-6">
+              <!-- Subject & Topic -->
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Subject</span>
+                  <input id="subject-input" list="subject-suggestions" type="text" required value="Data Structures & Algorithms" placeholder="e.g., Organic Chemistry" oninput="updateSummary()" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+                  <datalist id="subject-suggestions">
+                    <option value="Data Structures & Algorithms">
+                    <option value="Organic Chemistry">
+                    <option value="Linear Algebra">
+                    <option value="Macroeconomics">
+                    <option value="Operating Systems">
+                    <option value="Calculus II">
+                    <option value="Machine Learning">
+                  </datalist>
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Topic</span>
+                  <input id="topic-input" type="text" required value="Binary Search Trees & AVL Rotations" placeholder="e.g., Stereochemistry" oninput="updateSummary()" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+                </label>
+              </div>
+
+              <!-- Difficulty Selection -->
+              <fieldset class="space-y-2.5">
+                <legend class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Difficulty Level</legend>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <button type="button" onclick="selectDifficulty('Easy', this)" data-diff="Easy" class="diff-card text-left rounded-md border border-border bg-surface-card p-4 transition-colors duration-state-change hover:border-primary">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-title text-title-sm text-on-surface diff-title" data-design-text-token="title-sm">Easy</span>
+                      <span class="material-symbols-outlined text-[18px] text-on-surface-variant diff-icon">radio_button_unchecked</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Core definitions &amp; fundamentals</p>
+                  </button>
+
+                  <button type="button" onclick="selectDifficulty('Medium', this)" data-diff="Medium" class="diff-card text-left rounded-md border-2 border-primary bg-surface-card p-4 shadow-sm transition-colors duration-state-change">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-title text-title-sm text-on-primary-container diff-title" data-design-text-token="title-sm">Medium</span>
+                      <span class="material-symbols-outlined text-[18px] text-primary diff-icon">check_circle</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Conceptual &amp; applied exam items</p>
+                  </button>
+
+                  <button type="button" onclick="selectDifficulty('Hard', this)" data-diff="Hard" class="diff-card text-left rounded-md border border-border bg-surface-card p-4 transition-colors duration-state-change hover:border-primary">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-title text-title-sm text-on-surface diff-title" data-design-text-token="title-sm">Hard</span>
+                      <span class="material-symbols-outlined text-[18px] text-on-surface-variant diff-icon">radio_button_unchecked</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Multi-step synthesis &amp; proofs</p>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- Question Types -->
+              <fieldset class="space-y-2.5">
+                <legend class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Question Types</legend>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <button type="button" onclick="toggleType(this)" data-type="MCQ" class="type-card active flex items-center justify-between rounded-md border-2 border-primary bg-surface-card p-3.5 text-left shadow-sm transition-colors duration-state-change">
+                    <div>
+                      <span class="font-title text-title-sm text-on-primary-container type-title block" data-design-text-token="title-sm">Multiple Choice (MCQ)</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4 options with smart distractors</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-primary type-icon">check_box</span>
+                  </button>
+
+                  <button type="button" onclick="toggleType(this)" data-type="Short Answer" class="type-card active flex items-center justify-between rounded-md border-2 border-primary bg-surface-card p-3.5 text-left shadow-sm transition-colors duration-state-change">
+                    <div>
+                      <span class="font-title text-title-sm text-on-primary-container type-title block" data-design-text-token="title-sm">Short Answer</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Concise 1–3 sentence responses</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-primary type-icon">check_box</span>
+                  </button>
+
+                  <button type="button" onclick="toggleType(this)" data-type="Long Answer" class="type-card flex items-center justify-between rounded-md border border-border bg-surface-card p-3.5 text-left transition-colors duration-state-change hover:border-primary">
+                    <div>
+                      <span class="font-title text-title-sm text-on-surface type-title block" data-design-text-token="title-sm">Long Answer</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Detailed derivations &amp; essays</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-on-surface-variant type-icon">check_box_outline_blank</span>
+                  </button>
+
+                  <button type="button" onclick="toggleType(this)" data-type="True/False" class="type-card flex items-center justify-between rounded-md border border-border bg-surface-card p-3.5 text-left transition-colors duration-state-change hover:border-primary">
+                    <div>
+                      <span class="font-title text-title-sm text-on-surface type-title block" data-design-text-token="title-sm">True / False</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rapid concept verification</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[20px] text-on-surface-variant type-icon">check_box_outline_blank</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- Question Quantity -->
+              <fieldset class="space-y-2.5">
+                <legend class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Question Quantity</legend>
+                <div class="grid grid-cols-3 gap-3">
+                  <button type="button" onclick="selectQuantity('5', this)" data-qty="5" class="qty-card min-w-0 rounded-md border border-border bg-surface-card py-3 px-2 sm:px-4 text-center transition-colors duration-state-change hover:border-primary">
+                    <span class="font-headline text-headline-sm text-on-surface qty-num tabular-nums block" data-design-text-token="headline-sm">5</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">~5 min</span>
+                  </button>
+
+                  <button type="button" onclick="selectQuantity('10', this)" data-qty="10" class="qty-card min-w-0 rounded-md border-2 border-primary bg-surface-card py-3 px-2 sm:px-4 text-center shadow-sm transition-colors duration-state-change">
+                    <span class="font-headline text-headline-sm text-on-primary-container qty-num tabular-nums block" data-design-text-token="headline-sm">10</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">~12 min</span>
+                  </button>
+
+                  <button type="button" onclick="selectQuantity('15', this)" data-qty="15" class="qty-card min-w-0 rounded-md border border-border bg-surface-card py-3 px-2 sm:px-4 text-center transition-colors duration-state-change hover:border-primary">
+                    <span class="font-headline text-headline-sm text-on-surface qty-num tabular-nums block" data-design-text-token="headline-sm">15</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">~20 min</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- Primary CTA -->
+              <div class="pt-2 flex items-center justify-end border-t border-border">
+                <button id="generate-submit-btn" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-6 py-3 text-on-primary shadow-sm transition-colors duration-state-change hover:from-primary-hover hover:to-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span id="generate-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Generate Questions</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Right 4 Columns: AI Intelligence Preview -->
+            <aside class="lg:col-span-4 space-y-4">
+              <div class="rounded-lg border border-border bg-surface-card overflow-hidden shadow-sm">
+                <div class="bg-gradient-to-br from-deep-navy to-primary-hover p-5 text-on-deep-navy">
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface-card/15 border border-on-deep-navy/20">
+                      <span class="material-symbols-outlined text-[22px]">psychology</span>
+                    </span>
+                    <div>
+                      <p class="font-title text-title-sm text-on-deep-navy" data-design-text-token="title-sm">PracticeAI Engine</p>
+                      <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Adaptive exam synthesis</p>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-deep-navy/90 text-pretty" data-design-text-token="body-sm">
+                    Generates university-level questions calibrated to your selected difficulty, paired with step-by-step answer explanations.
+                  </p>
+                </div>
+
+                <div class="p-5 space-y-4">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Session Blueprint</h3>
+                  <dl class="space-y-3 font-body text-body-sm">
+                    <div class="flex items-start justify-between gap-3">
+                      <dt class="text-on-surface-variant">Subject</dt>
+                      <dd id="summary-subject" class="font-medium text-on-surface text-right">Data Structures &amp; Algorithms</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-3">
+                      <dt class="text-on-surface-variant">Topic</dt>
+                      <dd id="summary-topic" class="font-medium text-on-surface text-right">Binary Search Trees &amp; AVL Rotations</dd>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                      <dt class="text-on-surface-variant">Difficulty</dt>
+                      <dd id="summary-difficulty" class="rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container">Medium</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-3">
+                      <dt class="text-on-surface-variant">Formats</dt>
+                      <dd id="summary-types" class="font-medium text-on-surface text-right">MCQ, Short Answer</dd>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
+                      <dt class="text-on-surface-variant">Total Questions</dt>
+                      <dd id="summary-qty" class="font-title text-title-sm text-primary tabular-nums">10 Questions</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    let currentDiff = 'Medium';
+    let currentQty = '10';
+
+    function selectDifficulty(level, btn) {
+      currentDiff = level;
+      document.querySelectorAll('.diff-card').forEach((el) => {
+        el.classList.remove('border-2', 'border-primary', 'shadow-sm');
+        el.classList.add('border', 'border-border');
+        el.querySelector('.diff-icon').textContent = 'radio_button_unchecked';
+        el.querySelector('.diff-icon').classList.replace('text-primary', 'text-on-surface-variant');
+        el.querySelector('.diff-title').classList.replace('text-on-primary-container', 'text-on-surface');
+      });
+      btn.classList.remove('border', 'border-border');
+      btn.classList.add('border-2', 'border-primary', 'shadow-sm');
+      btn.querySelector('.diff-icon').textContent = 'check_circle';
+      btn.querySelector('.diff-icon').classList.replace('text-on-surface-variant', 'text-primary');
+      btn.querySelector('.diff-title').classList.replace('text-on-surface', 'text-on-primary-container');
+      updateSummary();
+    }
+
+    function toggleType(btn) {
+      btn.classList.toggle('active');
+      const isActive = btn.classList.contains('active');
+      if (isActive) {
+        btn.classList.remove('border', 'border-border');
+        btn.classList.add('border-2', 'border-primary', 'shadow-sm');
+        btn.querySelector('.type-icon').textContent = 'check_box';
+        btn.querySelector('.type-icon').classList.replace('text-on-surface-variant', 'text-primary');
+        btn.querySelector('.type-title').classList.replace('text-on-surface', 'text-on-primary-container');
+      } else {
+        btn.classList.remove('border-2', 'border-primary', 'shadow-sm');
+        btn.classList.add('border', 'border-border');
+        btn.querySelector('.type-icon').textContent = 'check_box_outline_blank';
+        btn.querySelector('.type-icon').classList.replace('text-primary', 'text-on-surface-variant');
+        btn.querySelector('.type-title').classList.replace('text-on-primary-container', 'text-on-surface');
+      }
+      updateSummary();
+    }
+
+    function selectQuantity(qty, btn) {
+      currentQty = qty;
+      document.querySelectorAll('.qty-card').forEach((el) => {
+        el.classList.remove('border-2', 'border-primary', 'shadow-sm');
+        el.classList.add('border', 'border-border');
+        el.querySelector('.qty-num').classList.replace('text-on-primary-container', 'text-on-surface');
+      });
+      btn.classList.remove('border', 'border-border');
+      btn.classList.add('border-2', 'border-primary', 'shadow-sm');
+      btn.querySelector('.qty-num').classList.replace('text-on-surface', 'text-on-primary-container');
+      updateSummary();
+    }
+
+    function updateSummary() {
+      document.getElementById('summary-subject').textContent = document.getElementById('subject-input').value || '—';
+      document.getElementById('summary-topic').textContent = document.getElementById('topic-input').value || '—';
+      const diffEl = document.getElementById('summary-difficulty');
+      diffEl.textContent = currentDiff;
+      if (currentDiff === 'Easy') {
+        diffEl.className = 'rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container';
+      } else if (currentDiff === 'Hard') {
+        diffEl.className = 'rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container';
+      } else {
+        diffEl.className = 'rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container';
+      }
+      const activeTypes = Array.from(document.querySelectorAll('.type-card.active')).map((el) => el.dataset.type);
+      document.getElementById('summary-types').textContent = activeTypes.length ? activeTypes.join(', ') : 'None selected';
+      document.getElementById('summary-qty').textContent = currentQty + ' Questions';
+    }
+
+    (async function () {
+      const api = window.PracticeAI;
+      await api.initShell();
+
+      // Pre-fill if query parameters provided
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('subject')) document.getElementById('subject-input').value = params.get('subject');
+      if (params.get('topic')) document.getElementById('topic-input').value = params.get('topic');
+      if (params.get('difficulty')) {
+        const diffBtn = document.querySelector(`.diff-card[data-diff="${params.get('difficulty')}"]`);
+        if (diffBtn) selectDifficulty(params.get('difficulty'), diffBtn);
+      }
+      updateSummary();
+
+      document.getElementById('generate-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const subject = document.getElementById('subject-input').value.trim();
+        const topic = document.getElementById('topic-input').value.trim();
+        const questionTypes = Array.from(document.querySelectorAll('.type-card.active')).map((el) => el.dataset.type);
+
+        if (!subject || !topic) {
+          api.showToast('Please enter both a subject and a topic.', 'error');
+          return;
+        }
+        if (questionTypes.length === 0) {
+          api.showToast('Please select at least one question type.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('generate-submit-btn');
+        const label = document.getElementById('generate-btn-label');
+        btn.disabled = true;
+        label.textContent = 'Generating Questions...';
+
+        try {
+          const { practiceSet } = await api.apiFetch('/api/practice-sets/generate', {
+            method: 'POST',
+            body: JSON.stringify({
+              subject,
+              topic,
+              difficulty: currentDiff,
+              questionTypes,
+              questionCount: Number(currentQty)
+            })
+          });
+          window.location.href = `/practice.html?id=${encodeURIComponent(practiceSet.id)}`;
+        } catch (err) {
+          api.showToast(err.message, 'error');
+          btn.disabled = false;
+          label.textContent = 'Generate Questions';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

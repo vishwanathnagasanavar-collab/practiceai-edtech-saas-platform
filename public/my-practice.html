@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Practice — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-deep-navy/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border bg-surface-card transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:min-h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <a href="/dashboard.html" class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">PracticeAI</span>
+        </a>
+        <button type="button" onclick="toggleSidebar()" aria-label="Close navigation" class="inline-flex h-8 w-8 items-center justify-center rounded text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 space-y-1 p-4">
+        <a href="/dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="/generate-questions.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Questions</span>
+        </a>
+        <a href="/my-practice.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2.5 text-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span class="font-title text-title-sm" data-design-text-token="title-sm">My Practice</span>
+        </a>
+        <a href="/history.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="border-t border-border p-4">
+        <a href="/settings.html" class="flex items-center gap-3 rounded p-2 hover:bg-surface-subtle transition-colors duration-state-change">
+          <img data-user-avatar src="" alt="Student" class="h-9 w-9 rounded-full object-cover border border-border">
+          <div class="min-w-0 flex-1">
+            <p data-user-name class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">—</p>
+            <p data-user-major class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">—</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-surface-card/90 backdrop-blur-md px-4 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Open navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:bg-surface-subtle lg:hidden">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+              <span data-design-text-token="label-sm">PracticeAI</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface" data-design-text-token="label-sm">My Practice</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-surface sm:hidden" data-design-text-token="headline-sm">My Practice</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden md:flex items-center w-64">
+            <span aria-hidden="true" class="pointer-events-none absolute left-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input id="global-search-input" type="search" placeholder="Search subjects, topics..." class="w-full rounded border border-border bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+          </label>
+          <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-notif-dot class="hidden absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <button id="header-profile-btn" type="button" aria-label="Account menu" class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <img data-user-avatar src="" alt="Student profile" class="h-9 w-9 rounded-full object-cover border border-border">
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">My Practice</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">All generated question sets, scores, and active study sessions.</p>
+            </div>
+            <a href="/generate-questions.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">New Practice Set</span>
+            </a>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="inline-flex rounded border border-border bg-surface-card p-1 self-start">
+              <button type="button" data-status="" class="status-tab rounded bg-primary-container px-3 py-1 font-label text-label-md text-on-primary-container">All</button>
+              <button type="button" data-status="in_progress" class="status-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">In Progress</button>
+              <button type="button" data-status="completed" class="status-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Completed</button>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input id="filter-search-input" type="search" placeholder="Filter by subject or topic..." class="rounded border border-border bg-surface-card px-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select id="filter-difficulty" class="rounded border border-border bg-surface-card px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Practice Records Table -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto rounded-lg border border-border bg-surface-card shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface">
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface-variant">Subject &amp; Topic</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface-variant">Difficulty</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface-variant">Questions</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface-variant">Score</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="practice-table-body" class="divide-y divide-border">
+                <tr>
+                  <td colspan="5" class="px-6 py-8 text-center font-body text-body-sm text-on-surface-variant">Loading practice sets...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-deep-navy/40 px-4">
+    <div class="w-full max-w-md rounded-lg border border-border bg-surface-card p-6 shadow-md space-y-4">
+      <h3 class="font-headline text-headline-sm text-on-surface">Delete Practice Set</h3>
+      <p id="delete-modal-desc" class="font-body text-body-md text-on-surface-variant">Are you sure you want to delete this practice set? This cannot be undone.</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeDeleteModal()" class="rounded border border-border bg-surface-card px-4 py-2 font-label text-label-md text-on-surface hover:bg-surface-subtle">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="rounded bg-error px-4 py-2 font-label text-label-md text-on-error hover:opacity-90">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    let currentStatus = '';
+    let pendingDeleteId = null;
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    function openDeleteModal(id, subject) {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-desc').textContent = `Delete "${subject}" and all its recorded answers?`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    (async function () {
+      const api = window.PracticeAI;
+      await api.initShell();
+
+      const params = new URLSearchParams(window.location.search);
+      const searchInput = document.getElementById('filter-search-input');
+      const diffSelect = document.getElementById('filter-difficulty');
+      if (params.get('search')) {
+        searchInput.value = params.get('search');
+      }
+
+      async function loadSets() {
+        const qs = new URLSearchParams();
+        if (currentStatus) qs.set('status', currentStatus);
+        if (diffSelect.value) qs.set('difficulty', diffSelect.value);
+        if (searchInput.value.trim()) qs.set('search', searchInput.value.trim());
+
+        const { practiceSets } = await api.apiFetch(`/api/practice-sets?${qs.toString()}`);
+        const tbody = document.getElementById('practice-table-body');
+
+        if (!practiceSets.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="px-6 py-10 text-center space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">No practice sets match your filters.</p>
+                <a href="/generate-questions.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">Generate a new set</a>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = practiceSets
+          .map((s) => {
+            const isDone = s.status === 'completed';
+            const scoreCell = isDone
+              ? `<span class="font-title text-title-sm ${s.scorePercent >= 75 ? 'text-on-success-container' : 'text-on-warning-container'} tabular-nums">${s.scorePercent}%</span>`
+              : '<span class="font-title text-title-sm text-on-surface-variant tabular-nums">In Progress</span>';
+
+            const actionBtn = isDone
+              ? `<a href="/results.html?id=${encodeURIComponent(s.id)}" class="inline-flex items-center rounded border border-border bg-surface-card px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">Review</a>`
+              : `<a href="/practice.html?id=${encodeURIComponent(s.id)}" class="inline-flex items-center rounded bg-primary px-3 py-1.5 font-label text-label-md text-on-primary hover:bg-primary-hover transition-colors duration-state-change">Resume</a>`;
+
+            return `
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="px-6 py-4">
+                  <span class="font-title text-title-sm text-on-surface block" data-design-text-token="title-sm">${api.escapeHtml(s.subject)}</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${api.escapeHtml(s.topic)}</span>
+                </td>
+                <td class="px-6 py-4">${api.difficultyBadge(s.difficulty)}</td>
+                <td class="px-6 py-4 font-body text-body-md text-on-surface tabular-nums">${s.questionCount}</td>
+                <td class="px-6 py-4">${scoreCell}</td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-2">
+                    ${actionBtn}
+                    <button type="button" data-delete-id="${api.escapeHtml(s.id)}" data-delete-subject="${api.escapeHtml(s.subject)}" aria-label="Delete practice set" class="delete-set-btn inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-surface-card text-on-surface-variant hover:border-error/40 hover:text-error transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        document.querySelectorAll('.delete-set-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openDeleteModal(btn.dataset.deleteId, btn.dataset.deleteSubject);
+          });
+        });
+      }
+
+      document.querySelectorAll('.status-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentStatus = tab.dataset.status;
+          document.querySelectorAll('.status-tab').forEach((t) => {
+            t.className = 'status-tab rounded px-3 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface';
+          });
+          tab.className = 'status-tab rounded bg-primary-container px-3 py-1 font-label text-label-md text-on-primary-container';
+          loadSets();
+        });
+      });
+
+      let debounce = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(loadSets, 180);
+      });
+      diffSelect.addEventListener('change', loadSets);
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        if (!pendingDeleteId) return;
+        try {
+          await api.apiFetch(`/api/practice-sets/${encodeURIComponent(pendingDeleteId)}`, {
+            method: 'DELETE'
+          });
+          closeDeleteModal();
+          api.showToast('Practice set deleted.');
+          await loadSets();
+        } catch (err) {
+          api.showToast(err.message, 'error');
+        }
+      });
+
+      await loadSets();
+    })();
+  </script>
+</body>
+</html>

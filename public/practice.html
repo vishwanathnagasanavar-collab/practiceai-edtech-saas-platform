@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Session — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Distraction-free Exam Header -->
+    <header class="sticky top-0 z-30 border-b border-border bg-surface-card/95 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+        <div class="flex items-center gap-4 min-w-0">
+          <button type="button" id="exit-exam-btn" class="inline-flex items-center gap-1.5 rounded border border-border bg-surface-card px-3 py-1.5 font-label text-label-md text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span class="hidden sm:inline" data-design-text-token="label-md">Exit</span>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5">
+              <h1 id="exam-subject" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Loading...</h1>
+              <span id="exam-difficulty-wrap"></span>
+            </div>
+            <p id="exam-topic" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">—</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div id="header-progress-wrap" class="hidden sm:flex flex-col items-end gap-1">
+            <span id="header-progress-text" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Question 1 of 10</span>
+            <div class="h-1.5 w-32 overflow-hidden rounded-full bg-surface-subtle">
+              <div id="header-progress-bar" class="h-full w-[10%] rounded-full bg-primary transition-all duration-surface-enter"></div>
+            </div>
+          </div>
+          <button type="button" id="header-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2 text-on-primary shadow-sm transition-colors duration-state-change hover:from-primary-hover hover:to-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Submit Practice</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Workspace -->
+    <main class="flex-1 px-4 py-6 sm:px-8 sm:py-10">
+      <div class="mx-auto max-w-6xl grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <!-- Question Card -->
+        <section class="lg:col-span-8 space-y-6">
+          <article class="rounded-lg border border-border bg-surface-card p-6 sm:p-8 shadow-sm space-y-6">
+            <header class="flex items-center justify-between gap-4 border-b border-border pb-4">
+              <span id="q-counter" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">QUESTION 01 / 10</span>
+              <span id="q-type-badge" class="rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Multiple Choice</span>
+            </header>
+
+            <h2 id="q-prompt" class="font-headline text-headline-md text-on-surface text-pretty" data-design-text-token="headline-md">
+              Loading question...
+            </h2>
+
+            <!-- Interactive Answer Area -->
+            <div id="answer-area" class="space-y-3"></div>
+
+            <!-- Previous / Next Controls -->
+            <footer class="flex items-center justify-between gap-4 border-t border-border pt-5">
+              <button type="button" id="prev-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 rounded border border-border bg-surface-card px-4 py-2.5 text-on-surface hover:bg-surface-subtle transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Previous</span>
+              </button>
+
+              <button type="button" id="next-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 rounded border border-border bg-surface-card px-4 py-2.5 text-on-surface hover:bg-surface-subtle transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Next Question</span>
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Question Navigation Panel -->
+        <aside class="lg:col-span-4 rounded-lg border border-border bg-surface-card p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Question Navigator</h3>
+            <span id="nav-fraction" class="font-mono text-mono-md text-on-surface-variant tabular-nums">1 / 10</span>
+          </div>
+
+          <div id="nav-grid" class="grid grid-cols-5 gap-2.5"></div>
+
+          <div class="border-t border-border pt-4 space-y-2 font-body text-body-sm text-on-surface-variant">
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-sm bg-primary"></span>
+              <span>Current question</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-sm bg-primary-container border border-primary"></span>
+              <span id="legend-answered">Answered (0)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-sm bg-surface border border-border"></span>
+              <span id="legend-remaining">Remaining (0)</span>
+            </div>
+          </div>
+
+          <button type="button" id="aside-submit-btn" class="w-full inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Practice</span>
+          </button>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-deep-navy/40 px-4">
+    <div class="w-full max-w-md rounded-lg border border-border bg-surface-card p-6 shadow-md space-y-4">
+      <h3 class="font-headline text-headline-sm text-on-surface">Submit Practice Session?</h3>
+      <p id="submit-modal-desc" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeSubmitModal()" class="rounded border border-border bg-surface-card px-4 py-2 font-label text-label-md text-on-surface hover:bg-surface-subtle">Keep Practicing</button>
+        <button type="button" id="confirm-submit-btn" class="rounded bg-gradient-to-r from-primary-hover to-primary px-4 py-2 font-label text-label-md text-on-primary shadow-sm">Submit &amp; Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let practiceSet = null;
+    let questions = [];
+    let currentIndex = 0;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let saveTextTimeout = null;
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    (async function () {
+      const api = window.PracticeAI;
+      const { user } = await api.apiFetch('/api/auth/me');
+
+      const params = new URLSearchParams(window.location.search);
+      let setId = params.get('id');
+
+      if (!setId) {
+        const { practiceSets } = await api.apiFetch('/api/practice-sets');
+        const active = practiceSets.find((s) => s.status === 'in_progress') || practiceSets[0];
+        if (!active) {
+          window.location.href = '/generate-questions.html';
+          return;
+        }
+        setId = active.id;
+      }
+
+      const data = await api.apiFetch(`/api/practice-sets/${encodeURIComponent(setId)}`);
+      practiceSet = data.practiceSet;
+      questions = data.questions;
+
+      if (practiceSet.status === 'completed') {
+        window.location.href = `/results.html?id=${encodeURIComponent(practiceSet.id)}`;
+        return;
+      }
+
+      currentIndex = Math.min(Math.max(0, practiceSet.currentQuestionIndex || 0), questions.length - 1);
+      elapsedSeconds = practiceSet.elapsedSeconds || 0;
+
+      document.getElementById('exam-subject').textContent = practiceSet.subject;
+      document.getElementById('exam-topic').textContent = practiceSet.topic;
+      document.getElementById('exam-difficulty-wrap').innerHTML = api.difficultyBadge(practiceSet.difficulty);
+
+      if (user.preferences && user.preferences.showProgressBar === false) {
+        document.getElementById('header-progress-wrap').classList.add('sm:hidden');
+      }
+
+      timerInterval = setInterval(() => {
+        elapsedSeconds += 1;
+      }, 1000);
+
+      async function persistProgress(questionId, userAnswer) {
+        try {
+          await api.apiFetch(`/api/practice-sets/${encodeURIComponent(practiceSet.id)}/progress`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              questionId,
+              userAnswer,
+              currentQuestionIndex: currentIndex,
+              elapsedSeconds
+            })
+          });
+        } catch {
+          // non-blocking auto-save
+        }
+      }
+
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        const total = questions.length;
+        const qNum = currentIndex + 1;
+
+        document.getElementById('q-counter').textContent = `QUESTION ${String(qNum).padStart(2, '0')} / ${total}`;
+        document.getElementById('q-type-badge').textContent =
+          q.questionType === 'MCQ' ? 'Multiple Choice' : q.questionType;
+        document.getElementById('q-prompt').innerHTML = api.formatPromptHtml(q.prompt);
+
+        document.getElementById('header-progress-text').textContent = `Question ${qNum} of ${total}`;
+        document.getElementById('header-progress-bar').style.width = `${Math.round((qNum / total) * 100)}%`;
+        document.getElementById('nav-fraction').textContent = `${qNum} / ${total}`;
+
+        document.getElementById('prev-btn').disabled = currentIndex === 0;
+        document.getElementById('next-btn').disabled = currentIndex === total - 1;
+
+        const answerArea = document.getElementById('answer-area');
+
+        if (q.questionType === 'MCQ' || q.questionType === 'True/False') {
+          const opts = Array.isArray(q.options) && q.options.length
+            ? q.options
+            : (q.questionType === 'True/False' ? ['True', 'False'] : []);
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+
+          answerArea.setAttribute('role', 'radiogroup');
+          answerArea.setAttribute('aria-label', 'Answer options');
+          answerArea.innerHTML = opts
+            .map((opt, idx) => {
+              const selected = q.userAnswer === opt;
+              const btnClass = selected
+                ? 'border-2 border-primary bg-primary-container/30'
+                : 'border border-border bg-surface-card hover:border-primary hover:bg-surface';
+              const badgeClass = selected
+                ? 'bg-primary text-on-primary'
+                : 'border border-border bg-surface text-on-surface-variant';
+              const textClass = selected ? 'font-title text-title-sm' : 'font-body text-body-md';
+              return `
+                <button type="button" data-opt-index="${idx}" class="opt-btn w-full flex items-center gap-3.5 rounded-md ${btnClass} p-4 text-left transition-colors duration-state-change">
+                  <span class="opt-badge inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${badgeClass} font-mono text-mono-md">${letters[idx] || idx + 1}</span>
+                  <span class="${textClass} text-on-surface flex-1">${api.escapeHtml(opt)}</span>
+                  ${selected ? '<span class="opt-check material-symbols-outlined text-[20px] text-primary">check_circle</span>' : ''}
+                </button>
+              `;
+            })
+            .join('');
+
+          answerArea.querySelectorAll('.opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const chosen = opts[Number(btn.dataset.optIndex)];
+              q.userAnswer = chosen;
+              renderQuestion();
+              renderNavigator();
+              persistProgress(q.id, chosen);
+            });
+          });
+        } else {
+          const rows = q.questionType === 'Long Answer' ? 7 : 4;
+          const placeholder = q.questionType === 'Long Answer'
+            ? 'Write your step-by-step derivation or detailed response...'
+            : 'Write a concise 1–3 sentence answer...';
+          answerArea.removeAttribute('role');
+          answerArea.innerHTML = `
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant">Your Response</span>
+              <textarea id="free-answer-input" rows="${rows}" placeholder="${placeholder}" class="w-full rounded-md border border-border bg-surface-card px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">${api.escapeHtml(q.userAnswer || '')}</textarea>
+            </label>
+          `;
+          const textarea = document.getElementById('free-answer-input');
+          textarea.addEventListener('input', () => {
+            q.userAnswer = textarea.value;
+            renderNavigator();
+            clearTimeout(saveTextTimeout);
+            saveTextTimeout = setTimeout(() => {
+              persistProgress(q.id, q.userAnswer);
+            }, 350);
+          });
+        }
+
+        renderNavigator();
+      }
+
+      function renderNavigator() {
+        const grid = document.getElementById('nav-grid');
+        let answeredCount = 0;
+
+        grid.innerHTML = questions
+          .map((q, idx) => {
+            const isCurrent = idx === currentIndex;
+            const isAnswered = q.userAnswer !== null && q.userAnswer !== undefined && String(q.userAnswer).trim() !== '';
+            if (isAnswered) answeredCount += 1;
+
+            let cls = 'border border-border bg-surface text-on-surface-variant hover:border-primary';
+            if (isCurrent) {
+              cls = 'border-2 border-primary bg-primary text-on-primary shadow-sm';
+            } else if (isAnswered) {
+              cls = 'border border-primary bg-primary-container text-on-primary-container';
+            }
+
+            return `<button type="button" data-nav-idx="${idx}" ${isCurrent ? 'aria-current="step"' : ''} class="nav-q-btn h-10 rounded ${cls} font-mono text-mono-md tabular-nums transition-colors duration-state-change">${idx + 1}</button>`;
+          })
+          .join('');
+
+        const remaining = questions.length - answeredCount;
+        document.getElementById('legend-answered').textContent = `Answered (${answeredCount})`;
+        document.getElementById('legend-remaining').textContent = `Remaining (${remaining})`;
+
+        grid.querySelectorAll('.nav-q-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentIndex = Number(btn.dataset.navIdx);
+            renderQuestion();
+            persistProgress(undefined, undefined);
+          });
+        });
+      }
+
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderQuestion();
+          persistProgress(undefined, undefined);
+        }
+      });
+
+      document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+          persistProgress(undefined, undefined);
+        }
+      });
+
+      document.getElementById('exit-exam-btn').addEventListener('click', async () => {
+        await persistProgress(undefined, undefined);
+        window.location.href = '/my-practice.html';
+      });
+
+      async function submitPractice() {
+        clearInterval(timerInterval);
+        const answersMap = {};
+        for (const q of questions) {
+          if (q.userAnswer !== null && q.userAnswer !== undefined) {
+            answersMap[q.id] = q.userAnswer;
+          }
+        }
+
+        const confirmBtn = document.getElementById('confirm-submit-btn');
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = 'Grading...';
+
+        try {
+          await api.apiFetch(`/api/practice-sets/${encodeURIComponent(practiceSet.id)}/submit`, {
+            method: 'POST',
+            body: JSON.stringify({
+              answers: answersMap,
+              elapsedSeconds
+            })
+          });
+          window.location.href = `/results.html?id=${encodeURIComponent(practiceSet.id)}`;
+        } catch (err) {
+          api.showToast(err.message, 'error');
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = 'Submit & Grade';
+        }
+      }
+
+      function requestSubmit() {
+        const unanswered = questions.filter((q) => !q.userAnswer || !String(q.userAnswer).trim()).length;
+        if (unanswered > 0) {
+          document.getElementById('submit-modal-desc').textContent =
+            `You still have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Submit anyway for grading?`;
+          document.getElementById('submit-modal').classList.remove('hidden');
+        } else {
+          submitPractice();
+        }
+      }
+
+      document.getElementById('header-submit-btn').addEventListener('click', requestSubmit);
+      document.getElementById('aside-submit-btn').addEventListener('click', requestSubmit);
+      document.getElementById('confirm-submit-btn').addEventListener('click', submitPractice);
+
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — PracticeAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col justify-center px-4 py-10">
+  <div class="mx-auto w-full max-w-md space-y-6">
+    <!-- Brand Header -->
+    <div class="text-center space-y-2">
+      <div class="inline-flex items-center gap-2.5">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded bg-deep-navy text-on-deep-navy shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-surface">PracticeAI</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">Precision AI practice sets and explanations for college mastery.</p>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="rounded-lg border border-border bg-surface-card p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 rounded border border-border bg-surface p-1">
+        <button type="button" id="tab-signin" onclick="switchTab('signin')" class="rounded bg-surface-card py-2 font-label text-label-md text-on-surface shadow-sm transition-colors duration-state-change">Sign In</button>
+        <button type="button" id="tab-register" onclick="switchTab('register')" class="rounded py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="hidden rounded border border-error/30 bg-error-container/50 px-3.5 py-2.5 font-body text-body-sm text-on-error-container"></div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" class="space-y-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">University Email</span>
+          <input id="signin-email" type="email" required value="maya.lin@stanford.edu" placeholder="name@university.edu" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input id="signin-password" type="password" required value="practice123" placeholder="Enter your password" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <button type="submit" id="signin-submit" class="w-full inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+          <span class="font-label text-label-lg">Sign In</span>
+        </button>
+
+        <div class="relative py-2">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-border"></div></div>
+          <div class="relative flex justify-center"><span class="bg-surface-card px-3 font-label text-label-sm text-on-surface-variant">Or explore instantly</span></div>
+        </div>
+
+        <button type="button" id="demo-login-btn" class="w-full inline-flex items-center justify-center gap-2 rounded border border-border bg-surface-card px-4 py-2.5 font-label text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+          <span>Continue as Demo Student (Maya Lin)</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden space-y-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input id="reg-name" type="text" required placeholder="Alex Rivera" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">University Email</span>
+          <input id="reg-email" type="email" required placeholder="alex@university.edu" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Major / Program</span>
+            <input id="reg-major" type="text" placeholder="B.S. Computer Science" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Academic Year</span>
+            <select id="reg-year" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option>Freshman</option>
+              <option>Sophomore</option>
+              <option selected>Junior</option>
+              <option>Senior</option>
+              <option>Graduate</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input id="reg-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full rounded border border-border bg-surface-card px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <button type="submit" id="reg-submit" class="w-full inline-flex items-center justify-center gap-2 rounded bg-gradient-to-r from-primary-hover to-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change">
+          <span class="font-label text-label-lg">Create Student Account</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next') && params.get('next').startsWith('/') ? params.get('next') : '/dashboard.html';
+
+    // Redirect immediately if already authenticated
+    window.PracticeAI.apiFetch('/api/auth/me', { skipAuthRedirect: true })
+      .then(() => { window.location.href = nextUrl; })
+      .catch(() => {});
+
+    function showError(msg) {
+      const box = document.getElementById('auth-error');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function clearError() {
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      clearError();
+      const isSignIn = tab === 'signin';
+      document.getElementById('signin-form').classList.toggle('hidden', !isSignIn);
+      document.getElementById('register-form').classList.toggle('hidden', isSignIn);
+      const tabIn = document.getElementById('tab-signin');
+      const tabReg = document.getElementById('tab-register');
+      if (isSignIn) {
+        tabIn.className = 'rounded bg-surface-card py-2 font-label text-label-md text-on-surface shadow-sm transition-colors duration-state-change';
+        tabReg.className = 'rounded py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+      } else {
+        tabReg.className = 'rounded bg-surface-card py-2 font-label text-label-md text-on-surface shadow-sm transition-colors duration-state-change';
+        tabIn.className = 'rounded py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+      }
+    }
+
+    document.getElementById('signin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+      const btn = document.getElementById('signin-submit');
+      btn.disabled = true;
+      try {
+        await window.PracticeAI.apiFetch('/api/auth/login', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({
+            email: document.getElementById('signin-email').value,
+            password: document.getElementById('signin-password').value
+          })
+        });
+        window.location.href = nextUrl;
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('demo-login-btn').addEventListener('click', async () => {
+      clearError();
+      try {
+        await window.PracticeAI.apiFetch('/api/auth/demo', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({})
+        });
+        window.location.href = nextUrl;
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+      const btn = document.getElementById('reg-submit');
+      btn.disabled = true;
+      try {
+        await window.PracticeAI.apiFetch('/api/auth/register', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({
+            fullName: document.getElementById('reg-name').value,
+            email: document.getElementById('reg-email').value,
+            major: document.getElementById('reg-major').value,
+            academicYear: document.getElementById('reg-year').value,
+            password: document.getElementById('reg-password').value
+          })
+        });
+        window.location.href = nextUrl;
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

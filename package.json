@@ -1,0 +1,22 @@
+{
+  "name": "practiceai-edtech-platform",
+  "version": "1.0.0",
+  "description": "PracticeAI EdTech SaaS Platform - Full-stack web application built from Google Stitch UI/UX",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --experimental-sqlite --no-warnings src/server.js",
+    "dev": "node --experimental-sqlite --no-warnings --watch src/server.js",
+    "test": "node --experimental-sqlite --no-warnings --test tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
