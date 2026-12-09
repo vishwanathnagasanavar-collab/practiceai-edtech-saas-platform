@@ -1,6 +1,9 @@
 {
   "version": 2,
   "functions": {
+    "src/server.js": {
+      "includeFiles": "public/**"
+    },
     "api/index.js": {
       "includeFiles": "public/**"
     }

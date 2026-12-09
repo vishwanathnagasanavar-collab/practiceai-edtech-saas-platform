@@ -113,10 +113,11 @@ function createApp() {
   return app;
 }
 
+const app = createApp();
+
 if (require.main === module) {
   ensureReady()
     .then(() => {
-      const app = createApp();
       app.listen(config.port, () => {
         console.log(`PracticeAI server running at http://localhost:${config.port}`);
       });
@@ -127,4 +128,7 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createApp, ensureReady };
+app.createApp = createApp;
+app.ensureReady = ensureReady;
+
+module.exports = app;
