@@ -5,7 +5,6 @@ const helmet = require('helmet');
 const config = require('./config/env');
 const { getDb } = require('./db/database');
 const { seedDatabase } = require('./db/seed');
-
 const { COOKIE_NAME, verifySessionToken } = require('./middleware/auth');
 
 const authRoutes = require('./routes/auth');
@@ -14,10 +13,19 @@ const practiceSetsRoutes = require('./routes/practiceSets');
 const settingsRoutes = require('./routes/settings');
 const notificationsRoutes = require('./routes/notifications');
 
-function createApp() {
-  getDb();
-  seedDatabase();
+let initPromise = null;
 
+async function ensureReady() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await getDb();
+      await seedDatabase();
+    })();
+  }
+  return initPromise;
+}
+
+function createApp() {
   const app = express();
 
   app.use(
@@ -29,9 +37,23 @@ function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
+  // Ensure DB schema & initial seed before handling requests (serverless-safe)
+  app.use(async (req, res, next) => {
+    try {
+      await ensureReady();
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
+
   // API routes
   app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    res.json({
+      status: 'ok',
+      database: config.databaseUrl ? 'postgres' : 'sqlite',
+      timestamp: new Date().toISOString()
+    });
   });
 
   app.use('/api/auth', authRoutes);
@@ -92,10 +114,17 @@ function createApp() {
 }
 
 if (require.main === module) {
-  const app = createApp();
-  app.listen(config.port, () => {
-    console.log(`PracticeAI server running at http://localhost:${config.port}`);
-  });
+  ensureReady()
+    .then(() => {
+      const app = createApp();
+      app.listen(config.port, () => {
+        console.log(`PracticeAI server running at http://localhost:${config.port}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start PracticeAI server:', err);
+      process.exit(1);
+    });
 }
 
-module.exports = { createApp };
+module.exports = { createApp, ensureReady };

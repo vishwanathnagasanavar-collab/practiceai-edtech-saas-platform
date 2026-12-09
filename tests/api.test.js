@@ -10,7 +10,7 @@ process.env.DB_PATH = testDbPath;
 process.env.NODE_ENV = 'test';
 process.env.SESSION_SECRET = 'test-secret-key';
 
-const { createApp } = require('../src/server');
+const { createApp, ensureReady } = require('../src/server');
 const { closeDb } = require('../src/db/database');
 
 let server;
@@ -36,6 +36,7 @@ describe('PracticeAI Full-Stack API Integration Tests', () => {
       const f = `${testDbPath}${suffix}`;
       if (fs.existsSync(f)) fs.unlinkSync(f);
     }
+    await ensureReady();
     const app = createApp();
     server = http.createServer(app);
     await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -45,7 +46,7 @@ describe('PracticeAI Full-Stack API Integration Tests', () => {
 
   after(async () => {
     await new Promise((resolve) => server.close(resolve));
-    closeDb();
+    await closeDb();
     for (const suffix of ['', '-wal', '-shm']) {
       const f = `${testDbPath}${suffix}`;
       if (fs.existsSync(f)) fs.unlinkSync(f);

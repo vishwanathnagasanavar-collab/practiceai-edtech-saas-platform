@@ -12,54 +12,55 @@ function daysAgoIso(days, hour = 14) {
   return d.toISOString();
 }
 
-function seedDatabase() {
-  const db = getDb();
-  const existingUser = db.prepare('SELECT id FROM users LIMIT 1').get();
+async function seedDatabase() {
+  const db = await getDb();
+  const existingUser = await db.get('SELECT id FROM users LIMIT 1');
   if (existingUser) return;
 
   const now = new Date().toISOString();
   const userId = 'user-maya-lin';
   const passwordHash = bcrypt.hashSync('practice123', 10);
 
-  db.prepare(`
-    INSERT INTO users (
+  await db.run(
+    `INSERT INTO users (
       id, full_name, email, password_hash, major, academic_year, avatar_url,
       pref_auto_explanations, pref_show_progress_bar, pref_weekly_digest, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    userId,
-    'Maya Lin',
-    'maya.lin@stanford.edu',
-    passwordHash,
-    'B.S. Computer Science',
-    'Junior',
-    DEFAULT_AVATAR_URL,
-    1,
-    1,
-    0,
-    daysAgoIso(14, 9),
-    now
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      userId,
+      'Maya Lin',
+      'maya.lin@stanford.edu',
+      passwordHash,
+      'B.S. Computer Science',
+      'Junior',
+      DEFAULT_AVATAR_URL,
+      1,
+      1,
+      0,
+      daysAgoIso(14, 9),
+      now
+    ]
   );
 
-  const insertSet = db.prepare(`
+  const insertSetSql = `
     INSERT INTO practice_sets (
       id, user_id, subject, topic, difficulty, question_types, question_count,
       status, current_question_index, elapsed_seconds, correct_count, score_percent,
       created_at, updated_at, completed_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  `;
 
-  const insertQuestion = db.prepare(`
+  const insertQuestionSql = `
     INSERT INTO questions (
       id, practice_set_id, question_index, question_type, prompt, options,
       correct_answer, keywords, ai_explanation, user_answer, is_correct, answered_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  `;
 
   // 1. Completed: Data Structures & Algorithms (10 questions, 8/10 = 80%, today)
   const dsaSetId = 'set-dsa-avl';
   const dsaDate = daysAgoIso(0, 11);
-  insertSet.run(
+  await db.run(insertSetSql, [
     dsaSetId,
     userId,
     'Data Structures & Algorithms',
@@ -75,7 +76,7 @@ function seedDatabase() {
     dsaDate,
     dsaDate,
     dsaDate
-  );
+  ]);
 
   const dsaQuestions = [
     {
@@ -145,7 +146,7 @@ function seedDatabase() {
     },
     {
       type: 'MCQ',
-      prompt: 'When deleting a BST node with two children, which node can safely replace its key?',
+      prompt: 'When deleting a BST node with two children, which replacement node can safely replace its key?',
       options: [
         'Its in-order successor (minimum of right subtree)',
         'Its left-most leaf across the entire tree',
@@ -187,8 +188,9 @@ function seedDatabase() {
     }
   ];
 
-  dsaQuestions.forEach((q, idx) => {
-    insertQuestion.run(
+  for (let idx = 0; idx < dsaQuestions.length; idx++) {
+    const q = dsaQuestions[idx];
+    await db.run(insertQuestionSql, [
       crypto.randomUUID(),
       dsaSetId,
       idx,
@@ -201,13 +203,13 @@ function seedDatabase() {
       q.user_answer,
       q.is_correct,
       dsaDate
-    );
-  });
+    ]);
+  }
 
   // 2. Completed: Organic Chemistry (15 questions, 13/15 = 87%, 1 day ago)
   const chemSetId = 'set-ochem-stereo';
   const chemDate = daysAgoIso(1, 16);
-  insertSet.run(
+  await db.run(insertSetSql, [
     chemSetId,
     userId,
     'Organic Chemistry',
@@ -223,11 +225,11 @@ function seedDatabase() {
     chemDate,
     chemDate,
     chemDate
-  );
+  ]);
 
   for (let i = 0; i < 15; i++) {
     const isCorrect = i < 13 ? 1 : 0;
-    insertQuestion.run(
+    await db.run(insertQuestionSql, [
       crypto.randomUUID(),
       chemSetId,
       i,
@@ -251,13 +253,13 @@ function seedDatabase() {
         : (i % 3 === 0 ? 'False' : 'Constitutional isomers differing in carbon connectivity'),
       isCorrect,
       chemDate
-    );
+    ]);
   }
 
   // 3. Completed: Linear Algebra (5 questions, 5/5 = 100%, 3 days ago)
   const laSetId = 'set-linalg-eigen';
   const laDate = daysAgoIso(3, 15);
-  insertSet.run(
+  await db.run(insertSetSql, [
     laSetId,
     userId,
     'Linear Algebra',
@@ -273,7 +275,7 @@ function seedDatabase() {
     laDate,
     laDate,
     laDate
-  );
+  ]);
 
   const laPrompts = [
     'If `v` is a nonzero eigenvector of matrix `A` with eigenvalue `lambda`, then Av = lambda v.',
@@ -282,13 +284,13 @@ function seedDatabase() {
     'For a real symmetric matrix, eigenvectors from distinct eigenspaces are orthogonal.',
     'The trace of a square matrix equals the sum of its eigenvalues.'
   ];
-  laPrompts.forEach((p, i) => {
-    insertQuestion.run(
+  for (let i = 0; i < laPrompts.length; i++) {
+    await db.run(insertQuestionSql, [
       crypto.randomUUID(),
       laSetId,
       i,
       'True/False',
-      p,
+      laPrompts[i],
       JSON.stringify(['True', 'False']),
       'True',
       null,
@@ -296,13 +298,13 @@ function seedDatabase() {
       'True',
       1,
       laDate
-    );
-  });
+    ]);
+  }
 
   // 4. In Progress: Macroeconomics (10 questions, currently at index 2 = Question 3 of 10, 2 answered)
   const macroSetId = 'set-macro-islm';
   const macroDate = daysAgoIso(2, 10);
-  insertSet.run(
+  await db.run(insertSetSql, [
     macroSetId,
     userId,
     'Macroeconomics',
@@ -318,7 +320,7 @@ function seedDatabase() {
     macroDate,
     daysAgoIso(0, 9),
     null
-  );
+  ]);
 
   const macroSamples = [
     {
@@ -363,7 +365,7 @@ function seedDatabase() {
   for (let i = 0; i < 10; i++) {
     const sample = macroSamples[i];
     if (sample) {
-      insertQuestion.run(
+      await db.run(insertQuestionSql, [
         crypto.randomUUID(),
         macroSetId,
         i,
@@ -376,9 +378,9 @@ function seedDatabase() {
         sample.user_answer,
         null,
         sample.answered_at
-      );
+      ]);
     } else {
-      insertQuestion.run(
+      await db.run(insertQuestionSql, [
         crypto.randomUUID(),
         macroSetId,
         i,
@@ -396,14 +398,14 @@ function seedDatabase() {
         null,
         null,
         null
-      );
+      ]);
     }
   }
 
   // 5. Completed: Operating Systems (15 questions, 11/15 = 73%, 5 days ago)
   const osSetId = 'set-os-vm';
   const osDate = daysAgoIso(5, 18);
-  insertSet.run(
+  await db.run(insertSetSql, [
     osSetId,
     userId,
     'Operating Systems',
@@ -419,11 +421,11 @@ function seedDatabase() {
     osDate,
     osDate,
     osDate
-  );
+  ]);
 
   for (let i = 0; i < 15; i++) {
     const isCorrect = i < 11 ? 1 : 0;
-    insertQuestion.run(
+    await db.run(insertQuestionSql, [
       crypto.randomUUID(),
       osSetId,
       i,
@@ -438,15 +440,14 @@ function seedDatabase() {
       isCorrect ? 'FIFO (First-In, First-Out)' : 'LRU (Least Recently Used)',
       isCorrect,
       osDate
-    );
+    ]);
   }
 
-  // Notifications
-  const insertNotif = db.prepare(`
+  const insertNotifSql = `
     INSERT INTO notifications (id, user_id, title, message, link, is_read, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
-  `);
-  insertNotif.run(
+  `;
+  await db.run(insertNotifSql, [
     crypto.randomUUID(),
     userId,
     'Session Graded: Data Structures & Algorithms',
@@ -454,8 +455,8 @@ function seedDatabase() {
     '/results.html?id=set-dsa-avl',
     0,
     dsaDate
-  );
-  insertNotif.run(
+  ]);
+  await db.run(insertNotifSql, [
     crypto.randomUUID(),
     userId,
     'Unfinished Practice Set',
@@ -463,7 +464,7 @@ function seedDatabase() {
     '/practice.html?id=set-macro-islm',
     0,
     daysAgoIso(0, 9)
-  );
+  ]);
 }
 
 module.exports = { seedDatabase, DEFAULT_AVATAR_URL };

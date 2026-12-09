@@ -52,7 +52,7 @@ function setSessionCookie(res, userId) {
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: config.nodeEnv === 'production',
+    secure: config.nodeEnv === 'production' || config.isVercel,
     maxAge: TOKEN_TTL_MS,
     path: '/'
   });
@@ -80,22 +80,26 @@ function sanitizeUser(row) {
   };
 }
 
-function requireAuth(req, res, next) {
-  const token = req.cookies?.[COOKIE_NAME];
-  const parsed = verifySessionToken(token);
-  if (!parsed) {
-    return res.status(401).json({ error: 'Authentication required' });
-  }
+async function requireAuth(req, res, next) {
+  try {
+    const token = req.cookies?.[COOKIE_NAME];
+    const parsed = verifySessionToken(token);
+    if (!parsed) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
 
-  const db = getDb();
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(parsed.uid);
-  if (!user) {
-    clearSessionCookie(res);
-    return res.status(401).json({ error: 'Session invalid' });
-  }
+    const db = await getDb();
+    const user = await db.get('SELECT * FROM users WHERE id = ?', [parsed.uid]);
+    if (!user) {
+      clearSessionCookie(res);
+      return res.status(401).json({ error: 'Session invalid' });
+    }
 
-  req.user = user;
-  next();
+    req.user = user;
+    next();
+  } catch (err) {
+    next(err);
+  }
 }
 
 module.exports = {
