@@ -40,3 +40,7 @@ This repository is preconfigured for Vercel (`vercel.json` + `api/index.js`).
    - `DATABASE_URL` *(recommended for permanent data persistence)*: your Neon / Supabase / Vercel Postgres connection string. *(Without `DATABASE_URL`, the app still runs on Vercel using `/tmp/practiceai.db`, though temporary `/tmp` storage resets on cold starts.)*
    - Optional: `GEMINI_API_KEY` or `OPENAI_API_KEY`
 3. Click **Deploy**.
+
+## Contributors
+
+- Pruthvi Inamdar – Project collaboration and development.
